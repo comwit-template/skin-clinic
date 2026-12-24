@@ -37,7 +37,8 @@ export function sampleVisits(hours: OpeningHours, doctorIndex: number, day: Day,
       const taken = full || pattern(number, doctorIndex, start) < 0.4
       const minutes = Math.min(LENGTHS[Math.floor(pattern(start, number, doctorIndex) * LENGTHS.length)], to - start)
       if (taken) visits.push({ start, minutes })
-      start += taken ? Math.ceil(minutes / 30) * 30 : 30
+      // 다 찬 날은 틈 없이 잇는다. 시각 간격이나 진료 길이를 바꿔도 마감으로 남는다.
+      start += full ? minutes : taken ? Math.ceil(minutes / 30) * 30 : 30
     }
     return visits
   })
