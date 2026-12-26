@@ -17,9 +17,9 @@ export default function Doctors() {
       <h1 className={pageTitle}>의료진</h1>
       <div className="mt-7 space-y-10 md:mt-14 md:space-y-16">
         {doctors.map((doctor, index) => (
-          <section key={doctor.id} id={doctor.slug} className={cn('grid scroll-mt-24 gap-6 md:gap-10', hasPhotoSlot(doctor) ? 'md:grid-cols-12' : 'border-t border-border pt-5')}>
-            <DoctorPhoto doctor={doctor} eager={index === 0} sizes="(min-width: 768px) 42vw, 100vw" className={cn('-mx-5 aspect-[2/3] w-[calc(100%+2.5rem)] max-w-none md:col-span-5 md:mx-0 md:w-full', index % 2 === 1 && 'md:order-2 md:col-start-8')} />
-            <div className={cn('flex flex-col', hasPhotoSlot(doctor) && 'md:col-span-6 md:py-4', hasPhotoSlot(doctor) && (index % 2 === 1 ? 'md:order-1 md:col-start-1' : 'md:col-start-7'))}>
+          <section key={doctor.id} id={doctor.slug} className={cn('grid scroll-mt-24 gap-6 md:gap-10', hasPhotoSlot(doctor) ? 'grid-cols-[min(32vw,9rem)_minmax(0,1fr)] gap-x-4 md:grid-cols-12' : 'border-t border-border pt-5')}>
+            <DoctorPhoto doctor={doctor} eager={index === 0} sizes="(min-width: 768px) 42vw, (min-width: 450px) 144px, 32vw" className={cn('aspect-[2/3] w-full self-start md:col-span-5', index % 2 === 1 && 'md:order-2 md:col-start-8')} />
+            <div className={cn('flex flex-col', hasPhotoSlot(doctor) && 'max-md:min-w-0 max-md:wrap-anywhere md:col-span-6 md:py-4', hasPhotoSlot(doctor) && (index % 2 === 1 ? 'md:order-1 md:col-start-1' : 'md:col-start-7'))}>
               {doctor.role ? <p className="text-label text-muted-foreground">{doctor.role}</p> : null}
               <h2 className="mt-1 text-[2rem] leading-tight font-light tracking-[-0.02em] md:text-[3rem]">{doctor.name}</h2>
               {doctor.line ? <p className="mt-3 text-title-md font-normal text-soft-foreground">{doctor.line}</p> : null}
@@ -30,8 +30,8 @@ export default function Doctors() {
                 </ul>
               ) : null}
               <p className="mt-3 text-body text-soft-foreground">{workDays(info, doctor.week)}</p>
-              <p className="mt-2 text-body-sm text-muted-foreground">{info.treatments.filter(({ id }) => doctor.treatmentIds.includes(id)).map(({ name }) => name).join(' · ')}</p>
-              <Button asChild className="mt-7 h-12 self-start px-7 text-body font-medium"><Link href={`/reserve?doctor=${doctor.slug}`}>{doctor.name} 진료 선택</Link></Button>
+              <p className="mt-2 text-body-sm text-muted-foreground max-md:text-balance">{info.treatments.filter(({ id }) => doctor.treatmentIds.includes(id)).map(({ name }) => name).join(' · ')}</p>
+              <Button asChild className="mt-4 h-auto min-h-12 max-w-full self-start px-4 text-body font-medium whitespace-normal md:mt-7 md:h-12 md:px-7 md:whitespace-nowrap"><Link href={`/reserve?doctor=${doctor.slug}`}>{doctor.name} 진료 선택</Link></Button>
             </div>
           </section>
         ))}
