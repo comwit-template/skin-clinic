@@ -4,7 +4,7 @@ export const siteConfig = {
   /** 로고 글자. 관리자와 없는 화면에서 쓴다. 사이트의 이름은 병원 정보를 따른다. */
   wordmark: "VELLUM",
   title: "벨룸 VELLUM | 피부과 진료 예약",
-  description: "피부 고민을 고르면 만날 진료와 의사, 비어 있는 시각이 나와요. 의사마다의 진료 시간표를 보고 바로 예약을 신청하세요.",
+  description: "피부 고민별 진료 내용과 소요 시간, 담당 의료진과 예약 가능한 일정을 확인할 수 있습니다.",
   /** 1200×630, public/og.png */
   ogImage: "/og.png",
   locale: "ko_KR",

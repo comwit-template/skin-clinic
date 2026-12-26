@@ -6,7 +6,7 @@ import { visitDays, visitTimes, type ClinicView, type VisitCalendar } from '@/li
 
 export const STEPS = ['treatment', 'time', 'person', 'confirm'] as const
 export type Step = (typeof STEPS)[number]
-export const STEP_NAMES: Record<Step, string> = { treatment: '진료', time: '시각', person: '예약자', confirm: '확인' }
+export const STEP_NAMES: Record<Step, string> = { treatment: '진료', time: '예약 시간', person: '예약자', confirm: '확인' }
 
 type Change = { treatment?: string | null; doctor?: string | null; day?: Day | null; at?: number | null; step?: Step }
 

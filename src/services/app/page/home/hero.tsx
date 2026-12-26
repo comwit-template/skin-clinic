@@ -28,10 +28,10 @@ export function Hero({ clinic, doctors }: { clinic: Clinic; doctors: Doctor[] })
             <p aria-hidden="true" className={cn(word, '-left-[9cqw] text-white/90 md:-left-[33cqw]')}>{clinic.name}</p>
           </div>
         </div>
-        <div className="rise mt-7 md:absolute md:top-[13%] md:left-0 md:mt-0 md:w-[27cqw]">
-          <p className="text-[1.625rem] leading-[1.45] font-light tracking-[-0.02em] whitespace-pre-line md:text-[clamp(1.625rem,2.6cqw,2.25rem)]">{title}</p>
-          {text ? <p className="mt-2 text-body text-pretty text-soft-foreground md:mt-4 md:max-w-60">{text}</p> : null}
-          <a href="#concern" className={cn('mt-6 inline-flex h-12 items-center rounded-pill border border-foreground/40 px-7 text-label font-medium transition-colors hover:bg-foreground hover:text-background max-md:hidden', focusRing)}>고민 고르기</a>
+        <div className="rise mt-5 md:absolute md:top-[9%] md:left-0 md:mt-0 md:w-[27cqw]">
+          <p className="text-[1.625rem] leading-[1.45] font-light tracking-[-0.02em] md:whitespace-pre-line md:text-[clamp(1.625rem,2.6cqw,2.25rem)]">{title}</p>
+          {text ? <p className="mt-2 text-body text-pretty text-soft-foreground md:mt-4 md:max-w-64">{text}</p> : null}
+          <a href="#concern" className={cn('mt-4 inline-flex h-12 items-center rounded-pill bg-primary px-7 text-body font-medium text-primary-foreground transition-colors hover:bg-primary/90 md:mt-6', focusRing)}>피부 고민별 진료 찾기</a>
         </div>
         <WeekList clinic={clinic} doctors={doctors} />
       </div>

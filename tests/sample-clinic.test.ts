@@ -16,6 +16,14 @@ describe('견본', () => {
     for (const { slug, ...doctor } of doctors) expect(doctorSchema.safeParse(doctor).error, slug).toBeUndefined()
     for (const { id, ...question } of questions) expect(questionSchema.safeParse(question).error, id).toBeUndefined()
   })
+  it('견본에 의료진 사진과 약력을 넣지 않고 등록한 정보만 허용한다', () => {
+    for (const doctor of doctors) {
+      expect(doctor).toMatchObject({ photo: null, career: [], role: '', line: '', intro: '' })
+    }
+    expect(sampleFiles().some((path) => path.includes('/doctor-'))).toBe(false)
+    const photo = { url: '/profile.webp', width: 400, height: 600 }
+    expect(doctorSchema.parse({ ...doctors[0], photo, career: ['등록한 약력'] })).toMatchObject({ photo, career: ['등록한 약력'] })
+  })
   it('쓰는 사진이 모두 있다', () => {
     expect(sampleFiles().filter((file) => !existsSync(`public${file}`))).toEqual([])
   })
@@ -101,7 +109,7 @@ describe('견본 예약', () => {
     }
     const made = await sampleBooking.create(input)
     expect(made).toMatchObject({ doctorName: doctor.name, treatment: treatment.name, status: 'requested', phone: '010-0000-0000', minutes: treatment.minutes })
-    await expect(sampleBooking.create(input)).rejects.toThrow('방금 찬')
+    await expect(sampleBooking.create(input)).rejects.toThrow('예약이 마감')
     // 진료와 정리 시간이 끝나는 시각까지 그 의사의 칸이 찬다.
     const sheet = (await sampleBooking.calendar()).doctors[doctor.id].find(({ day }) => day === before.day)!
     const until = start + treatment.minutes + info.booking.buffer
@@ -120,7 +128,7 @@ describe('견본 예약', () => {
       answers: {}, agreed: true as const, sensitiveAgreed: true as const,
     }
     await expect(sampleBooking.create({ ...input, treatmentId: other.id, minutes: other.minutes })).rejects.toThrow('받지 않는 진료')
-    await expect(sampleBooking.create({ ...input, minutes: 10 })).rejects.toThrow('시간이 바뀌었어요')
+    await expect(sampleBooking.create({ ...input, minutes: 10 })).rejects.toThrow('소요 시간이 변경')
     await expect(sampleBooking.create({ ...input, sensitiveAgreed: false as true })).rejects.toThrow('건강 정보')
   })
   it('아무 데도 요청을 보내지 않는다', async () => {

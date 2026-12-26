@@ -29,7 +29,7 @@ function make() {
         bookings.push({
           id: `b${count}`, code: `V${String(count % 90 + 10)}K-CLN${2 + (count % 8)}`, doctorId: doctor.id, doctorName: doctor.name, treatment: treatment.name,
           day, start, minutes: treatment.minutes, name: NAMES[count % NAMES.length], phone: '010-0000-0000', memo: MEMOS[count % MEMOS.length],
-          answers: [{ label: '이 병원은 처음이세요?', value: count % 3 ? '다녀간 적 있어요' : '처음이에요' }],
+          answers: [{ label: '방문 여부', value: count % 3 ? '재방문' : '첫 방문' }],
           status, note: '', createdLabel: `${addDays(day < now.day ? day : now.day, -1 - (weekday(day) % 3)).replaceAll('-', '. ')}. 14:2${count % 10}`,
         })
       }

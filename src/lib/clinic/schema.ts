@@ -16,7 +16,7 @@ const link = z
   .refine((value) => !value || value.startsWith('https://'), 'https:// 로 시작하는 주소를 넣어 주세요.')
 const percent = z.number().min(0).max(100)
 /** 하루 안의 시각. 0시부터 센 분이고 10분 단위다. DB 의 한 칸이 10분이라 그보다 잘게 쓰지 않는다. */
-const minute = z.number().int().min(0).max(1440).multipleOf(10, '시각은 10분 단위로 정해 주세요.')
+const minute = z.number().int().min(0).max(1440).multipleOf(10, '시간은 10분 단위로 정해 주세요.')
 const length = (min: number, max: number, name: string) =>
   z.number().int().min(min, `${name}은 ${min}분부터 정할 수 있어요.`).max(max, `${name}은 ${max}분까지 정할 수 있어요.`).multipleOf(10, `${name}은 10분 단위로 정해 주세요.`)
 const itemId = z.string().min(1).max(40)
@@ -127,10 +127,10 @@ export const clinicSchema = z
 /** 의료진 한 명. 일하는 시간은 표의 칸으로, 소개와 사진은 JSON 으로 저장한다. */
 export const doctorSchema = z.object({
   name: text(20, '이름'),
-  role: text(20, '직함'),
-  line: text(60, '한 줄 소개'),
-  intro: text(300, '소개'),
-  photo: imageSchema,
+  role: optional(20),
+  line: optional(60),
+  intro: optional(300),
+  photo: imageSchema.nullable(),
   /** 자격과 약력. 확인한 것만 적는다. */
   career: z.array(text(60, '약력')).max(12, '약력은 열두 줄까지 적을 수 있어요.'),
   treatmentIds: z.array(itemId).min(1, '맡는 진료를 하나 넘게 골라 주세요.').max(20),

@@ -12,9 +12,8 @@ import { AdminPage, AdminPageHeader, adminCard, moved } from '@/services/admin/_
 import { useAdminDoctor } from '@/services/admin/state/doctor'
 import { DoctorForm } from './doctor-form'
 
-const NO_PHOTO = { url: '', width: 1024, height: 1536 }
 const blank = (): DoctorInput => ({
-  name: '', role: '원장', line: '', intro: '', photo: NO_PHOTO, career: [], treatmentIds: [], active: true,
+  name: '', role: '', line: '', intro: '', photo: null, career: [], treatmentIds: [], active: true,
   week: Array.from({ length: 7 }, (_, day) => ({ open: day > 0 && day < 6, opensAt: 600, closesAt: 1140 })),
 })
 
@@ -31,13 +30,13 @@ export default function AdminDoctors() {
         {data.map(({ id, ...item }, index) => {
           const move = (to: number) => doctor.actions.reorder(moved(data, index, to).map((other) => other.id))
           return (
-            <li key={id} className={cn(adminCard, 'grid gap-5 p-4 sm:grid-cols-[9rem_1fr] sm:p-5', !item.active && 'bg-secondary')}>
-              <img src={item.photo.thumb ?? item.photo.url} alt="" className="aspect-[2/3] w-28 object-cover sm:w-full" />
+            <li key={id} className={cn(adminCard, 'grid gap-5 p-4 sm:p-5', item.photo && 'sm:grid-cols-[9rem_1fr]', !item.active && 'bg-secondary')}>
+              {item.photo ? <img src={item.photo.thumb ?? item.photo.url} alt="" className="aspect-[2/3] w-28 object-cover sm:w-full" /> : null}
               <div className="flex min-w-0 flex-col">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h2 className="text-title-lg font-normal">{item.name}{item.active ? null : <span className="ml-2 text-label text-muted-foreground">숨김</span>}</h2>
-                    <p className="mt-0.5 text-body-sm text-soft-foreground">{item.role} · {item.line}</p>
+                    {item.role || item.line ? <p className="mt-0.5 text-body-sm text-soft-foreground">{[item.role, item.line].filter(Boolean).join(' · ')}</p> : null}
                   </div>
                   <span className="flex shrink-0">
                     <Button type="button" variant="ghost" size="icon" disabled={index === 0} onClick={() => move(index - 1)} aria-label={`${item.name} 앞으로`}><ArrowUpIcon /></Button>

@@ -12,15 +12,15 @@ export function Summary(props: BarProps) {
   if (!treatment) return null
   return (
     <aside aria-label="고른 예약" className="hidden self-start lg:sticky lg:top-28 lg:block">
-      <Photo image={who?.photo ?? treatment.image} alt="" sizes="288px" className={cn('aspect-square w-full', who && 'object-[50%_36%]')} />
+      <Photo image={who?.photo ?? treatment.image} alt="" sizes="288px" className={cn('aspect-square w-full', who?.photo && 'object-[50%_36%]')} />
       <div className="pt-6">
         <p className="text-title-lg font-normal">{treatment.name}</p>
-        <p className="mt-1 text-body text-soft-foreground">{treatment.minutes}분쯤 걸려요</p>
+        <p className="mt-1 text-body text-soft-foreground">소요 시간 약 {treatment.minutes}분</p>
         <dl className="mt-5 border-t border-border text-body">
           {[
-            ['의사', who ? `${who.name} ${who.role}` : '누구든 좋아요'],
+            ['담당 의료진', who ? `${who.name} ${who.role}` : '미지정'],
             ['날짜', day ? dayLabel(day) : '–'],
-            ['시각', time ? clockLabel(time.start) : '–'],
+            ['예약 시간', time ? clockLabel(time.start) : '–'],
           ].map(([name, value]) => (
             <div key={name} className="flex justify-between border-b border-border py-3"><dt className="text-muted-foreground">{name}</dt><dd className="tabular-nums">{value}</dd></div>
           ))}

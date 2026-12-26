@@ -26,10 +26,10 @@ export function FindForm() {
         <Input value={code} autoCapitalize="characters" autoComplete="off" placeholder="ABCD-2345" onChange={(event) => setCode(readCode(event.target.value))} className="h-13 bg-card text-body tracking-wider uppercase" />
       </TextField>
       <TextField label="전화번호" required>
-        <Input type="tel" inputMode="tel" autoComplete="tel" placeholder="010-0000-0000" value={phone} onChange={(event) => setPhone(formatPhone(event.target.value))} className="h-13 bg-card text-body tabular-nums" />
+        <Input type="tel" inputMode="tel" autoComplete="off" placeholder="010-0000-0000" value={phone} onChange={(event) => setPhone(formatPhone(event.target.value))} className="h-13 bg-card text-body tabular-nums" />
       </TextField>
-      {missing ? <Alert tone="destructive">맞는 예약이 없어요. 예약번호와 전화번호를 다시 확인해 주세요.</Alert> : null}
-      <Button type="submit" disabled={booking.busy || code.length < 9 || phone.length < 9} className="h-13 w-full text-body">예약 찾기</Button>
+      {missing ? <Alert tone="destructive">일치하는 내역이 없습니다. 예약번호와 전화번호를 다시 확인해 주세요.</Alert> : null}
+      <Button type="submit" disabled={booking.busy || code.length < 9 || phone.length < 9} className="h-13 w-full text-body">예약 조회</Button>
     </form>
   )
 }

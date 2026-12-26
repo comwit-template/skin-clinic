@@ -10,7 +10,7 @@ import type { Draft } from './use-draft'
 export function TreatmentStep({ clinic, draft }: { clinic: Clinic; draft: Draft }) {
   return (
     <>
-      <h1 className={pageTitle}>어떤 진료를 볼까요?</h1>
+      <h1 className={pageTitle}>진료 선택</h1>
       <ul className="mt-6 border-t border-border md:mt-9">
         {clinic.treatments.map((treatment) => {
           const concerns = clinic.concerns.filter(({ treatmentIds }) => treatmentIds[0] === treatment.id).map(({ name }) => name)
@@ -38,7 +38,7 @@ export function TreatmentStep({ clinic, draft }: { clinic: Clinic; draft: Draft 
           )
         })}
       </ul>
-      <p className="mt-4 text-label text-muted-foreground">고르기 어려우면 첫 상담을 골라 주세요. 만나서 함께 정해요.</p>
+      <p className="mt-4 text-label text-muted-foreground">진료를 정하기 어렵다면 첫 상담에서 의료진과 상의할 수 있습니다.</p>
     </>
   )
 }

@@ -22,8 +22,8 @@ const _create: BookingAPI['create'] = (request) =>
     ])
     const treatment = clinic.treatments.find(({ id }) => id === treatmentId)
     if (!resource?.active || resource.unit !== 'time' || !treatment || !presentDoctorInput(resource, []).treatmentIds.includes(treatmentId))
-      throw new ActionError('지금은 받지 않는 진료예요. 다시 골라 주세요.')
-    if (treatment.minutes !== minutes) throw new ActionError('그 사이 진료 시간이 바뀌었어요. 시각을 다시 골라 주세요.')
+      throw new ActionError('현재 예약을 받지 않는 진료입니다. 다른 진료를 선택하세요.')
+    if (treatment.minutes !== minutes) throw new ActionError('진료 소요 시간이 변경됐습니다. 예약 시간을 다시 선택하세요.')
 
     const { now, until } = bookableRange(clinic)
     const sheet = day >= now.day && day < until ? (await readSheets(clinic, [doctorId], day, addDays(day, 1))).get(doctorId)![0] : undefined
@@ -38,7 +38,7 @@ const _create: BookingAPI['create'] = (request) =>
       bookingRepository.countSince(since),
     ])
     if (samePhone >= PER_PHONE || all >= PER_SITE)
-      throw new ActionError('지금은 신청을 더 받을 수 없어요. 전화로 문의해 주세요.')
+      throw new ActionError('지금은 추가 신청이 어렵습니다. 전화로 문의해 주세요.')
 
     // 위에서 비었는지 본 것은 안내를 위해서다. 겹침은 여기서 표의 기본 키가 막는다.
     const id = await bookingRepository.create('time', {
@@ -52,7 +52,7 @@ const _create: BookingAPI['create'] = (request) =>
       lines: visitLines(treatment),
       total: 0,
     })
-    if (!id) throw new ActionError('방금 다른 분이 같은 시각을 예약했어요. 다른 시각을 골라 주세요.')
+    if (!id) throw new ActionError('다른 분이 먼저 예약했습니다. 다른 예약 시간을 선택하세요.')
     return presentBooking((await bookingRepository.findById(id))!)
   })
 

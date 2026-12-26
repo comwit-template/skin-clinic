@@ -30,7 +30,6 @@ export function DoctorForm({ id, initial, onClose }: { id: string | null; initia
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
-    if (!doctor.photo.url) return setErrors({ photo: '사진을 골라 주세요.' })
     // 병원 정보에서 지운 진료는 저장할 때 함께 뺀다.
     const known = treatments.length ? doctor.treatmentIds.filter((item) => treatments.some((treatment) => treatment.id === item)) : doctor.treatmentIds
     const value = { ...doctor, career: filled(doctor.career), treatmentIds: known }
@@ -43,7 +42,7 @@ export function DoctorForm({ id, initial, onClose }: { id: string | null; initia
   return (
     <form onSubmit={submit} noValidate className="flex min-h-0 flex-1 flex-col">
       <div className="flex-1 space-y-7 overflow-y-auto px-6 py-6">
-        <ImageField label="사진 (세로 2:3)" image={doctor.photo.url ? doctor.photo : null} onChange={(photo) => photo && set({ photo })} error={errors.photo} />
+        <ImageField label="사진 (세로 2:3)" image={doctor.photo} removable onChange={(photo) => set({ photo })} error={errors.photo} />
         <div className="grid gap-4 sm:grid-cols-2">
           <TextInput label="이름" value={doctor.name} onChange={(name) => set({ name })} error={errors.name} />
           <TextInput label="직함" value={doctor.role} onChange={(role) => set({ role })} error={errors.role} />

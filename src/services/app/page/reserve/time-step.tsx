@@ -13,7 +13,7 @@ export function TimeStep({ draft }: { draft: Draft }) {
   const [morning, afternoon] = [times.filter(({ start }) => start < 720), times.filter(({ start }) => start >= 720)]
   return (
     <>
-      <h1 className={pageTitle}>언제 오시겠어요?</h1>
+      <h1 className={pageTitle}>예약 시간 선택</h1>
       {able.length > 1 ? (
         <div role="radiogroup" aria-label="의료진" className="no-scrollbar -mx-5 mt-6 flex gap-2 overflow-x-auto px-5 md:mx-0 md:mt-8 md:px-0">
           {[null, ...able].map((item) => {
@@ -27,12 +27,12 @@ export function TimeStep({ draft }: { draft: Draft }) {
                 role="radio"
                 aria-checked={on}
                 onClick={() => go({ doctor: item?.slug ?? null, at: null })}
-                className={cn('flex h-16 shrink-0 items-center gap-3 rounded-control border pr-5 text-left', on ? 'border-foreground' : 'border-border hover:border-input', !item && 'pl-5')}
+                className={cn('flex h-16 shrink-0 items-center gap-3 rounded-control border pr-5 text-left', on ? 'border-foreground' : 'border-border hover:border-input', !item?.photo && 'pl-5')}
               >
-                {item ? <Photo image={item.photo} alt="" sizes="64px" className="h-full w-13 object-[50%_32%]" /> : null}
+                {item?.photo ? <Photo image={item.photo} alt="" sizes="64px" className="h-full w-13 object-[50%_32%]" /> : null}
                 <span>
-                  <span className="block text-body font-medium">{item?.name ?? '누구든 좋아요'}</span>
-                  <span className="block text-caption font-normal text-muted-foreground">{item?.role ?? '빈 시각이 가장 많아요'}</span>
+                  <span className="block text-body font-medium">{item?.name ?? '의료진 미지정'}</span>
+                  {!item || item.role ? <span className="block text-caption font-normal text-muted-foreground">{item?.role ?? '전체 일정'}</span> : null}
                 </span>
               </Button>
             )
@@ -50,7 +50,7 @@ export function TimeStep({ draft }: { draft: Draft }) {
             </>
           ) : (
             <p className="text-body text-muted-foreground xl:pt-3">
-              {askedDay ? `${dayLabel(askedDay.day)}은 ${askedDay.state === 'away' ? '이 진료를 볼 수 있는 시각이 없어요' : `${DAY_NOTE[askedDay.state]}이에요`}. 다른 날을 골라 주세요.` : '날짜를 고르면 시각이 나와요.'}
+              {askedDay ? `${dayLabel(askedDay.day)} ${askedDay.state === 'away' ? '예약 가능한 시간이 없습니다' : `${DAY_NOTE[askedDay.state]}입니다`}. 다른 날을 골라 주세요.` : '날짜를 선택하면 예약 가능한 시간을 확인할 수 있습니다.'}
             </p>
           )}
         </div>

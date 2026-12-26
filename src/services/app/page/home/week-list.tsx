@@ -17,7 +17,7 @@ export function WeekList({ clinic, doctors }: { clinic: Clinic; doctors: Doctor[
   if (failed) return null
   const days = calendar ? visitDays(clinic, doctors, calendar).slice(0, DAYS) : null
   return (
-    <section aria-label="오늘부터 이레 동안의 예약" className="mt-9 md:mt-12 xl:absolute xl:right-0 xl:bottom-0 xl:mt-0 xl:w-44">
+    <section aria-label="일주일 예약 현황" className="mt-4 md:mt-12 xl:absolute xl:right-0 xl:bottom-0 xl:mt-0 xl:w-44">
       <ul className="grid grid-cols-7 divide-x divide-border border-y border-border xl:block xl:divide-x-0 xl:divide-y">
         {days
           ? days.map(({ day, state }, index) => {
