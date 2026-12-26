@@ -5,7 +5,7 @@ import { Button } from '@/lib/components/ui/button'
 import { Skeleton } from '@/lib/components/ui/skeleton'
 import { DAY_NOTE, type VisitTime } from '@/lib/clinic'
 import { cn } from '@/lib/utils'
-import { pageTitle, Photo, VisitCalendar } from '@/services/app/_components'
+import { pageTitle, DoctorPhoto, hasPhotoSlot, VisitCalendar } from '@/services/app/_components'
 import type { Draft } from './use-draft'
 
 export function TimeStep({ draft }: { draft: Draft }) {
@@ -15,7 +15,7 @@ export function TimeStep({ draft }: { draft: Draft }) {
     <>
       <h1 className={pageTitle}>예약 시간 선택</h1>
       {able.length > 1 ? (
-        <div role="radiogroup" aria-label="의료진" className="no-scrollbar -mx-5 mt-6 flex gap-2 overflow-x-auto px-5 md:mx-0 md:mt-8 md:px-0">
+        <div role="radiogroup" aria-label="의료진" className="no-scrollbar -mx-5 mt-6 flex gap-1 overflow-x-auto px-3 md:mx-0 md:mt-8 md:gap-2 md:px-0">
           {[null, ...able].map((item) => {
             const on = item?.id === doctor?.id
             return (
@@ -27,9 +27,9 @@ export function TimeStep({ draft }: { draft: Draft }) {
                 role="radio"
                 aria-checked={on}
                 onClick={() => go({ doctor: item?.slug ?? null, at: null })}
-                className={cn('flex h-16 shrink-0 items-center gap-3 rounded-control border pr-5 text-left', on ? 'border-foreground' : 'border-border hover:border-input', !item?.photo && 'pl-5')}
+                className={cn('flex h-16 shrink-0 items-center gap-1.5 rounded-control border pr-2 text-left md:gap-3 md:pr-5', on ? 'border-foreground' : 'border-border hover:border-input', (!item || !hasPhotoSlot(item)) && 'pl-2 md:pl-5')}
               >
-                {item?.photo ? <Photo image={item.photo} alt="" sizes="64px" className="h-full w-13 object-[50%_32%]" /> : null}
+                {item ? <DoctorPhoto doctor={item} alt="" sizes="64px" className="h-full w-13 object-[50%_32%]" /> : null}
                 <span>
                   <span className="block text-body font-medium">{item?.name ?? '의료진 미지정'}</span>
                   {!item || item.role ? <span className="block text-caption font-normal text-muted-foreground">{item?.role ?? '전체 일정'}</span> : null}

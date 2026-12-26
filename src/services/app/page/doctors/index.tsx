@@ -5,7 +5,7 @@ import { clock, WEEKDAYS, weekday, workSpans, type Day } from '@/lib/booking'
 import { Button } from '@/lib/components/ui/button'
 import { workDays, weekRates, type Clinic, type Doctor } from '@/lib/clinic'
 import { cn } from '@/lib/utils'
-import { container, pageTitle, Photo, sectionTitle } from '@/services/app/_components'
+import { container, pageTitle, DoctorPhoto, hasPhotoSlot, sectionTitle } from '@/services/app/_components'
 import { useClinic } from '@/services/app/state/clinic'
 
 export default function Doctors() {
@@ -17,9 +17,9 @@ export default function Doctors() {
       <h1 className={pageTitle}>의료진</h1>
       <div className="mt-7 space-y-10 md:mt-14 md:space-y-16">
         {doctors.map((doctor, index) => (
-          <section key={doctor.id} id={doctor.slug} className={cn('grid scroll-mt-24 gap-6 md:gap-10', doctor.photo ? 'md:grid-cols-12' : 'border-t border-border pt-5')}>
-            {doctor.photo ? <Photo image={doctor.photo} alt={`${doctor.name} ${doctor.role}`} eager={index === 0} sizes="(min-width: 768px) 42vw, 100vw" className={cn('-mx-5 aspect-[2/3] w-[calc(100%+2.5rem)] max-w-none md:col-span-5 md:mx-0 md:w-full', index % 2 === 1 && 'md:order-2 md:col-start-8')} /> : null}
-            <div className={cn('flex flex-col', doctor.photo && 'md:col-span-6 md:py-4', doctor.photo && (index % 2 === 1 ? 'md:order-1 md:col-start-1' : 'md:col-start-7'))}>
+          <section key={doctor.id} id={doctor.slug} className={cn('grid scroll-mt-24 gap-6 md:gap-10', hasPhotoSlot(doctor) ? 'md:grid-cols-12' : 'border-t border-border pt-5')}>
+            <DoctorPhoto doctor={doctor} eager={index === 0} sizes="(min-width: 768px) 42vw, 100vw" className={cn('-mx-5 aspect-[2/3] w-[calc(100%+2.5rem)] max-w-none md:col-span-5 md:mx-0 md:w-full', index % 2 === 1 && 'md:order-2 md:col-start-8')} />
+            <div className={cn('flex flex-col', hasPhotoSlot(doctor) && 'md:col-span-6 md:py-4', hasPhotoSlot(doctor) && (index % 2 === 1 ? 'md:order-1 md:col-start-1' : 'md:col-start-7'))}>
               {doctor.role ? <p className="text-label text-muted-foreground">{doctor.role}</p> : null}
               <h2 className="mt-1 text-[2rem] leading-tight font-light tracking-[-0.02em] md:text-[3rem]">{doctor.name}</h2>
               {doctor.line ? <p className="mt-3 text-title-md font-normal text-soft-foreground">{doctor.line}</p> : null}

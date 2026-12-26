@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { workDays, type Clinic, type Doctor } from '@/lib/clinic'
 import { focusRing } from '@/lib/interaction'
 import { cn } from '@/lib/utils'
-import { container, Photo, sectionTitle, textLink } from '@/services/app/_components'
+import { container, DoctorPhoto, hasPhotoSlot, sectionTitle, textLink } from '@/services/app/_components'
 
 export function DoctorRow({ clinic, doctors }: { clinic: Clinic; doctors: Doctor[] }) {
   if (!doctors.length) return null
@@ -16,9 +16,17 @@ export function DoctorRow({ clinic, doctors }: { clinic: Clinic; doctors: Doctor
       </div>
       <ul className="no-scrollbar -mx-5 mt-7 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 md:mx-0 md:mt-12 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0">
         {doctors.map((doctor, index) => (
-          <li key={doctor.id} className={cn('w-[72vw] shrink-0 snap-start md:w-auto', doctor.photo && index % 3 === 1 && 'md:mt-20')}>
-            <Link href={`/doctors#${doctor.slug}`} className={cn('group block border-t border-border', focusRing)}>
-              {doctor.photo ? <span className="block overflow-hidden"><Photo image={doctor.photo} alt={`${doctor.name} ${doctor.role}`} sizes="(min-width: 768px) 33vw, 72vw" className="aspect-[2/3] w-full transition-transform duration-[1.2s] ease-out group-hover:scale-[1.02]" /></span> : null}
+          <li key={doctor.id} className={cn('w-[72vw] shrink-0 snap-start md:w-auto', hasPhotoSlot(doctor) && index % 3 === 1 && 'md:mt-20')}>
+            <Link href={`/doctors#${doctor.slug}`} className={cn('group block', !hasPhotoSlot(doctor) && 'border-t border-border', focusRing)}>
+              {hasPhotoSlot(doctor) ? (
+                <span className="block overflow-hidden">
+                  <DoctorPhoto
+                    doctor={doctor}
+                    sizes="(min-width: 768px) 33vw, 72vw"
+                    className={cn('aspect-[2/3] w-full', doctor.photo && 'transition-transform duration-[1.2s] ease-out group-hover:scale-[1.02]')}
+                  />
+                </span>
+              ) : null}
               <span className="mt-4 flex items-baseline gap-2.5"><span className="text-title-lg font-normal">{doctor.name}</span><span className="text-label text-muted-foreground">{doctor.role}</span></span>
               {doctor.line ? <span className="mt-1 block text-body text-soft-foreground">{doctor.line}</span> : null}
               <span className="mt-1 block text-label text-muted-foreground">{workDays(clinic, doctor.week)}</span>
